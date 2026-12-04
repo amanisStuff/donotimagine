@@ -24,7 +24,6 @@ public class MainWindow extends JFrame {
     private final ControlPanel cp = new ControlPanel(countDownMode);
     private CounterDowner counter;
     private int selectedDurationIndex = 0;
-
     // Constant mode duration options
     private final int[] constantDurationOptions = {10, 30, 60, 120, 300};
 

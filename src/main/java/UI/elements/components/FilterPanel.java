@@ -4,6 +4,8 @@
  */
 package UI.elements.components;
 
+import java.util.function.Consumer;
+
 /**
  *
  * @author Amani Kherraz
@@ -13,8 +15,18 @@ public class FilterPanel extends javax.swing.JPanel {
     /**
      * Creates new form FilterPanel
      */
-    public FilterPanel() {
+    private String filterName;
+    private Consumer<String> removeFilterAction = (label) -> {
+    };
+
+    public FilterPanel(String filterName) {
         initComponents();
+        this.filterName = filterName;
+        this.filterLabel.setText(filterName);
+    }
+
+    public void setRemoveFilterAction(Consumer<String> removeFilterAction) {
+        this.removeFilterAction = removeFilterAction;
     }
 
     /**
@@ -26,13 +38,13 @@ public class FilterPanel extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        filterName = new javax.swing.JLabel();
+        filterLabel = new javax.swing.JLabel();
         deleteButton = new javax.swing.JButton();
 
         setPreferredSize(new java.awt.Dimension(177, 24));
 
-        filterName.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
-        filterName.setText("filter name");
+        filterLabel.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
+        filterLabel.setText("filter name");
 
         deleteButton.setText("🞮");
         deleteButton.addActionListener(this::deleteButtonActionPerformed);
@@ -43,7 +55,7 @@ public class FilterPanel extends javax.swing.JPanel {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(filterName)
+                .addComponent(filterLabel)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 74, Short.MAX_VALUE)
                 .addComponent(deleteButton)
                 .addContainerGap())
@@ -53,17 +65,18 @@ public class FilterPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(filterName, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(filterLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(deleteButton)))
         );
     }// </editor-fold>//GEN-END:initComponents
 
     private void deleteButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_deleteButtonActionPerformed
         // TODO add your handling code here:
+        removeFilterAction.accept(filterName);
     }//GEN-LAST:event_deleteButtonActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton deleteButton;
-    private javax.swing.JLabel filterName;
+    private javax.swing.JLabel filterLabel;
     // End of variables declaration//GEN-END:variables
 }
