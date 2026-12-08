@@ -34,6 +34,7 @@ public class ImageViewportController implements ViewportController {
         imageGallery.setClickRemoveAction((index) -> {
             removeImage(index);
         });
+
         imageGallery.setClickAddAction(() -> {
             JFileChooser fileChooser = new JFileChooser();
             fileChooser.resetChoosableFileFilters();

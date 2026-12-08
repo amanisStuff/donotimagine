@@ -9,18 +9,48 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
+import java.util.HashMap;
+import java.util.Map;
 import javax.swing.JPanel;
 
-/********************************/
-
-
+/**
+ * *****************************
+ */
 public class ImageScreen extends JPanel {
 
+    Map<ImageFilters, Boolean> activeFilters;
     private BufferedImage image;
+    private BufferedImage filteredimage;
+
+    public ImageScreen() {
+        super();
+        activeFilters = new HashMap<ImageFilters, Boolean>();
+        activeFilters.put(ImageFilters.BLUR, Boolean.FALSE);
+        activeFilters.put(ImageFilters.CONTRAST, Boolean.FALSE);
+        activeFilters.put(ImageFilters.EDGE_DETECTION, Boolean.FALSE);
+        activeFilters.put(ImageFilters.SATURATION, Boolean.FALSE);
+
+    }
 
     public void setImage(BufferedImage image) {
         this.image = image;
+        applyFilters();
         this.repaint();
+
+    }
+
+    public void toggleFilter(ImageFilters filter) {
+        // toggle filter
+        final Boolean OLDVALUE = activeFilters.get(filter);
+        activeFilters.replace(filter, !OLDVALUE);
+        applyFilters();
+        repaint();
+        
+    }
+
+    private void applyFilters() {
+        //filteredimage = image;
+        filteredimage = ImageFilteringUtil.brightness(image, 25);
     }
 
     private void drawStringAtCenter(Graphics2D g2d, String string) {
@@ -42,7 +72,9 @@ public class ImageScreen extends JPanel {
         if (image == null) {
             return;
         }
-
+        // Clear the panel background with black color
+        g2d.setColor(Color.black);
+        g2d.fillRect(0, 0, getWidth(), getHeight());
         // Calculate image aspect ratio (Width / Height)
         double imageRatio = (double) image.getWidth(this) / image.getHeight(this);
         double panelRatio = (double) getWidth() / getHeight();
@@ -66,7 +98,7 @@ public class ImageScreen extends JPanel {
         }
 
         // Draw the scaled and centered image
-        g2d.drawImage(image, x, y, drawWidth, drawHeight, this);
+        g2d.drawImage(filteredimage, x, y, drawWidth, drawHeight, this);
     }
 
     @Override

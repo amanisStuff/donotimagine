@@ -1,10 +1,11 @@
-UI/elements/ControlPanel$1.class
+UI/elements/components/FilterPanel.class
 UI/elements/ImageGallery$ImageWrapper.class
 UI/elements/ImageGallery$CustomDropTargetAdapter.class
 interfaces/IOHandeling$imageOptions.class
+UI/elements/components/imageViewportControlls.class
 UI/elements/MainWindow.class
-UI/elements/imageViewportControlls.class
-UI/elements/Controllers/ImageViewportController.class
+UI/elements/ImageFilters.class
+UI/elements/components/ControlPanel$1.class
 UI/elements/ImageScreen.class
 com/mycompany/donotimagine/CounterDowner.class
 UI/elements/Controllers/ViewportController.class
@@ -12,9 +13,11 @@ UI/elements/CountDownMode.class
 com/mycompany/donotimagine/ClassPeriod.class
 UI/elements/ImageGallery$AddImageBox$1.class
 UI/elements/ImageGallery.class
-UI/elements/ControlPanel.class
+UI/elements/components/ControlPanel.class
 UI/elements/ImageGallery$AddImageBox.class
 shared/WrapLayout.class
 interfaces/IOHandeling.class
+UI/elements/ImageViewportController.class
 com/mycompany/donotimagine/DoNotImagine.class
 com/mycompany/donotimagine/ClassModeCounterDowner.class
+UI/elements/ImageFilteringUtil.class
