@@ -45,12 +45,12 @@ public class ImageScreen extends JPanel {
         activeFilters.replace(filter, !OLDVALUE);
         applyFilters();
         repaint();
-        
+
     }
 
     private void applyFilters() {
         //filteredimage = image;
-        filteredimage = ImageFilteringUtil.brightness(image, 25);
+        filteredimage = ImageFilteringUtil.blur(image, -100);
     }
 
     private void drawStringAtCenter(Graphics2D g2d, String string) {
