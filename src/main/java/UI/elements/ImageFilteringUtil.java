@@ -5,13 +5,8 @@
 package UI.elements;
 
 import java.awt.image.BufferedImage;
-import java.awt.image.BufferedImageOp;
-import java.awt.image.ConvolveOp;
-import java.awt.image.Kernel;
 import java.awt.Graphics2D;
-import java.awt.Color;
-import java.awt.color.ColorSpace;
-import java.awt.image.ColorConvertOp;
+import java.util.Arrays;
 import java.util.function.Function;
 import java.util.stream.IntStream;
 
@@ -23,11 +18,52 @@ public class ImageFilteringUtil {
 
     public static BufferedImage blur(BufferedImage image, int intensity) {
         float[][] kernel = {
-            {.75f, .15f, .75f},
-            {.1f, .2f, .1f},
-            {.75f, .15f, .75f}
-        };
+            {.75f, .15f, .75f, .75f, .75f},
+            {.75f, .15f, .75f, .75f, .75f},
+            {.75f, .15f, .5f, .75f, .75f},
+            {.75f, .15f, .75f, .75f, .75f},
+            {.75f, .15f, .75f, .75f, .75f},};
         return applyKernalFilter(image, kernel);
+    }
+
+    private float[][] createBlurKernel(int depth) {
+        float[][] kernel = {{1}};
+        for (int i = 0; i < depth; i++) {
+            for (int j = 0; j < kernel.length; j++) {
+                for (int k = 0; k < kernel.length; k++) {
+
+                }
+            }
+            for (int j = 0; j < kernel.length; j++) {
+                for (int k = 0; k < kernel.length; k++) {
+                    if (kernel[j][k] == 0) {
+                        kernel[j][k] = 0.5f / ((depth + 2) ^ 2 - (depth - 2) ^ 2);
+                    }
+                }
+            }
+        }
+        throw new UnsupportedOperationException();
+    }
+
+    // kernal getkernalsum(kernal)
+    private static float getKernelSum(float[][] kernel) {
+        float sum = 0;
+        for (int i = 0; i < kernel.length; i++) {
+            for (int j = 0; j < kernel[0].length; j++) {
+                sum += kernel[i][j];
+            }
+        }
+        return sum;
+    }
+
+    private static float[][] scaleKernal(float[][] kernel, float scaler) {
+        float[][] new_kernel = Arrays.copyOf(kernel, kernel.length);
+        for (int i = 0; i < new_kernel.length; i++) {
+            for (int j = 0; j < new_kernel[0].length; j++) {
+                new_kernel[i][j] *= scaler;
+            }
+        }
+        return new_kernel;
     }
 
     public static BufferedImage brightness(BufferedImage image, int intensity) {
@@ -133,9 +169,14 @@ public class ImageFilteringUtil {
         if (kernel.length % 2 == 0) {
             throw new IllegalArgumentException("Kernel size must be odd");
         }
+
         //temp image padding and other things idk..
         int kernal_radiaus = kernel.length / 2;
         BufferedImage padded_image = new BufferedImage(image.getWidth() + kernal_radiaus, image.getHeight() + kernal_radiaus, BufferedImage.TYPE_INT_ARGB);
+        System.out.println("UI.elements.ImageFilteringUtil.applyKernalFilter()");
+        System.out.println("kernal length: " + kernel.length);
+        System.out.println("kernal radius: " + kernal_radiaus);
+
         Graphics2D g2d = padded_image.createGraphics();
         g2d.drawImage(image, kernal_radiaus, kernal_radiaus, null);
         g2d.dispose();
@@ -152,7 +193,7 @@ public class ImageFilteringUtil {
                             int[] split_pixel = splitARGB(surouding_pixel);
                             //calculate the sum
                             for (int k = 0; k < sum.length; k++) {
-                                sum[k] = split_pixel[k] + kernel[px][py];
+                                sum[k] = split_pixel[k] + kernel[kernal_radiaus + i][kernal_radiaus + j];
                             }
                         }
                     }
