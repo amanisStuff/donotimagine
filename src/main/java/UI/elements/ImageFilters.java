@@ -9,9 +9,9 @@ package UI.elements;
  * @author Amani Kherraz
  */
 enum ImageFilters {
-    BLUR,
+    BLUR,//blur + quick blur
     SATURATION,//done
-    CONTRAST,
-    EDGE_DETECTION,
+    CONTRAST,//done
+    EDGE_DETECTION,//done
     BRIGHTNESS,//done
 }

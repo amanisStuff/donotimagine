@@ -50,7 +50,7 @@ public class ImageScreen extends JPanel {
 
     private void applyFilters() {
         //filteredimage = image;
-        filteredimage = ImageFilteringUtil.blur(image, 20);
+        filteredimage = ImageFilteringUtil.contrast(image, 15);
     }
 
     private void drawStringAtCenter(Graphics2D g2d, String string) {
@@ -63,6 +63,7 @@ public class ImageScreen extends JPanel {
                 this.getWidth() / 2 - (fontsize * string.length() / 5),
                 this.getHeight() / 2 + fontsize
         );
+
     }
 
     private void drawImage(Graphics2D g2d) {

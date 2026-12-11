@@ -4,6 +4,8 @@
  */
 package UI.elements;
 
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.awt.image.ConvolveOp;
 import java.util.Arrays;
@@ -16,6 +18,104 @@ import java.awt.image.Kernel;
  * @author Amani Kherraz
  */
 public class ImageFilteringUtil {
+
+    public static BufferedImage quickBlur(BufferedImage image, float proportion) {
+        if (proportion > 1 || proportion < 0.001) {
+            throw new IllegalArgumentException("the proportion needs to be between .001 and 1 got " + proportion);
+        }
+        int depth = (int) (image.getWidth() * proportion);
+        return quickBlur(image, depth);
+    }
+
+    public static BufferedImage contrast(BufferedImage image, int intensity) {
+
+        return applyColorFilter(image, (pixel) -> {
+            int[] argb = splitARGB(pixel);
+            for (int color_index = 1; color_index < argb.length; color_index++) {
+                if (argb[color_index] > 255 / 2) {
+                    argb[color_index] += intensity;
+                }
+                if (argb[color_index] < 255 / 2) {
+                    argb[color_index] -= intensity;
+                }
+            }
+            int combined_rgba = clampARGB(argb);
+            return combined_rgba;
+        });
+    }
+
+    public static BufferedImage edgeDetection(BufferedImage image, int depth) {
+        float[][] kernel = createEdgeDetectionKernel(depth);
+        BufferedImage edged = applyKernelFilter(image, kernel);
+        return edged;
+    }
+
+    private static float[][] createEdgeDetectionKernel(int depth) {
+        int width = depth * 2 + 1;
+        System.out.println(width);
+        float radius = (float) Math.sqrt(depth * depth + depth * depth);
+        int center = depth;
+        float[][] kernel = new float[width][width];
+        for (int i = 0; i < width; i++) {
+            for (int j = 0; j < width; j++) {
+                int x_sign = (j > center) ? -1 : 1;
+                int y_sign = (i > center) ? -1 : 1;
+                float distance = (float) Math.sqrt((i - center) * (i - center) + (j - center) * (j - center));
+                kernel[i][j] = (radius - distance) * x_sign * y_sign;
+            }
+        }
+        //notrmalize
+        float kernel_scaler = 1 / getKernelSum(kernel);
+        kernel = kernel = scaleKernal(kernel, kernel_scaler);
+        for (int i = 0; i < width; i++) {
+            System.out.print(i + ":     ");
+            for (int j = 0; j < width; j++) {
+                System.out.print(kernel[i][j] + " ");
+
+            }
+            System.out.println();
+        }
+        return kernel;
+    }
+
+    public static BufferedImage quickBlur(BufferedImage image, int depth) {
+        if (image == null) {
+            throw new IllegalArgumentException("null image ");
+        }
+        int original_width = image.getWidth();
+        int original_height = image.getHeight();
+        int small_width = original_width - depth;
+        int small_height = original_height - depth;
+        if (small_height < 10 || small_width < 10) {
+            // make small width 10 and the height proportunnate to it
+            small_width = 10;
+            small_height = (int) (small_width * original_height / original_width);
+        }
+
+        BufferedImage small = new BufferedImage(small_width, small_height, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D gSmall = small.createGraphics();
+        try {
+            gSmall.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            gSmall.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_SPEED);
+            gSmall.drawImage(image, 0, 0, small_width, small_height, null);
+        } finally {
+            gSmall.dispose();
+        }
+
+        small = blur(small, 3);
+        small = small.getSubimage(3, 3, small_width - 9, small_height - 9);
+        BufferedImage blurred = new BufferedImage(original_width, original_height, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D gLarge = blurred.createGraphics();
+        try {
+            gLarge.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            gLarge.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_SPEED);
+            gLarge.drawImage(small, 0, 0, original_width, original_height, null);
+        } finally {
+            gLarge.dispose();
+        }
+
+        return blurred;
+    }
 
     public static BufferedImage blur(BufferedImage image, int depth) {
         float[][] kernel = createBlurKernel(depth);
@@ -154,10 +254,10 @@ public class ImageFilteringUtil {
         // color filters (as far as we're concerned, is a filter that takes a single pixel and to another
         BufferedImage temp = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_ARGB);
         IntStream.range(0, image.getWidth()).parallel().forEach((x) -> {
-            IntStream.range(0, image.getHeight()).parallel().forEach((y) -> {
+            for (int y = 0; y < image.getHeight(); y++) {
                 int output_pixel = operation.apply(image.getRGB(x, y));
                 temp.setRGB(x, y, output_pixel);
-            });
+            }
         });
         return temp;
     }
@@ -168,9 +268,8 @@ public class ImageFilteringUtil {
         for (int y = 0; y < size; y++) {
             System.arraycopy(kernel2D[y], 0, flatKernel, y * size, size);
         }
-
         Kernel kernel = new Kernel(size, size, flatKernel);
-        ConvolveOp op = new ConvolveOp(kernel, ConvolveOp.EDGE_NO_OP, null);
+        ConvolveOp op = new ConvolveOp(kernel, ConvolveOp.EDGE_ZERO_FILL, null);
         return op.filter(image, null);
     }
 
