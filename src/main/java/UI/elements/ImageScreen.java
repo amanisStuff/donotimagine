@@ -50,7 +50,7 @@ public class ImageScreen extends JPanel {
 
     private void applyFilters() {
         //filteredimage = image;
-        filteredimage = ImageFilteringUtil.blur(image, -100);
+        filteredimage = ImageFilteringUtil.blur(image, 20);
     }
 
     private void drawStringAtCenter(Graphics2D g2d, String string) {

@@ -5,10 +5,11 @@
 package UI.elements;
 
 import java.awt.image.BufferedImage;
-import java.awt.Graphics2D;
+import java.awt.image.ConvolveOp;
 import java.util.Arrays;
 import java.util.function.Function;
 import java.util.stream.IntStream;
+import java.awt.image.Kernel;
 
 /**
  *
@@ -16,33 +17,36 @@ import java.util.stream.IntStream;
  */
 public class ImageFilteringUtil {
 
-    public static BufferedImage blur(BufferedImage image, int intensity) {
-        float[][] kernel = {
-            {.75f, .15f, .75f, .75f, .75f},
-            {.75f, .15f, .75f, .75f, .75f},
-            {.75f, .15f, .5f, .75f, .75f},
-            {.75f, .15f, .75f, .75f, .75f},
-            {.75f, .15f, .75f, .75f, .75f},};
-        return applyKernalFilter(image, kernel);
+    public static BufferedImage blur(BufferedImage image, int depth) {
+        float[][] kernel = createBlurKernel(depth);
+        System.out.println(kernel);
+        return applyKernelFilter(image, kernel);
     }
 
-    private float[][] createBlurKernel(int depth) {
-        float[][] kernel = {{1}};
-        for (int i = 0; i < depth; i++) {
-            for (int j = 0; j < kernel.length; j++) {
-                for (int k = 0; k < kernel.length; k++) {
-
-                }
-            }
-            for (int j = 0; j < kernel.length; j++) {
-                for (int k = 0; k < kernel.length; k++) {
-                    if (kernel[j][k] == 0) {
-                        kernel[j][k] = 0.5f / ((depth + 2) ^ 2 - (depth - 2) ^ 2);
-                    }
-                }
+    private static float[][] createBlurKernel(int depth) {
+        int width = depth * 2 + 1;
+        System.out.println(width);
+        float radius = (float) Math.sqrt(depth * depth + depth * depth);
+        int center = depth;
+        float[][] kernel = new float[width][width];
+        for (int i = 0; i < width; i++) {
+            for (int j = 0; j < width; j++) {
+                float distance = (float) Math.sqrt((i - center) * (i - center) + (j - center) * (j - center));
+                kernel[i][j] = radius - distance;
             }
         }
-        throw new UnsupportedOperationException();
+        //notrmalize
+        float kernel_scaler = 1 / getKernelSum(kernel);
+        kernel = kernel = scaleKernal(kernel, kernel_scaler);
+        for (int i = 0; i < width; i++) {
+            System.out.print(i + ":     ");
+            for (int j = 0; j < width; j++) {
+                System.out.print(kernel[i][j] + " ");
+
+            }
+            System.out.println();
+        }
+        return kernel;
     }
 
     // kernal getkernalsum(kernal)
@@ -158,56 +162,16 @@ public class ImageFilteringUtil {
         return temp;
     }
 
-    private static BufferedImage applyKernalFilter(BufferedImage image, float[][] kernel) {
-        if (kernel.length <= 2 || kernel[0].length <= 2) {
-            throw new IllegalArgumentException("Kernel must be at least 3x3");
-
-        }
-        if (kernel.length != kernel[0].length) {
-            throw new IllegalArgumentException("Kernel must be square");
-        }
-        if (kernel.length % 2 == 0) {
-            throw new IllegalArgumentException("Kernel size must be odd");
+    private static BufferedImage applyKernelFilter(BufferedImage image, float[][] kernel2D) {
+        int size = kernel2D.length;
+        float[] flatKernel = new float[size * size];
+        for (int y = 0; y < size; y++) {
+            System.arraycopy(kernel2D[y], 0, flatKernel, y * size, size);
         }
 
-        //temp image padding and other things idk..
-        int kernal_radiaus = kernel.length / 2;
-        BufferedImage padded_image = new BufferedImage(image.getWidth() + kernal_radiaus, image.getHeight() + kernal_radiaus, BufferedImage.TYPE_INT_ARGB);
-        System.out.println("UI.elements.ImageFilteringUtil.applyKernalFilter()");
-        System.out.println("kernal length: " + kernel.length);
-        System.out.println("kernal radius: " + kernal_radiaus);
-
-        Graphics2D g2d = padded_image.createGraphics();
-        g2d.drawImage(image, kernal_radiaus, kernal_radiaus, null);
-        g2d.dispose();
-        BufferedImage temp = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_ARGB);
-        IntStream.range(0, image.getWidth()).parallel().forEach((x) -> {
-            IntStream.range(0, image.getHeight()).parallel().forEach((y) -> {
-                // Calculate the sum of surrounding pixels
-                float[] sum = {0, 0, 0, 0};
-                for (int i = -kernal_radiaus; i <= kernal_radiaus; i++) {
-                    for (int j = -kernal_radiaus; j <= kernal_radiaus; j++) {
-                        int px = x + i, py = y + j;
-                        if (px >= 0 && px < image.getWidth() && py >= 0 && py < image.getHeight()) {
-                            int surouding_pixel = padded_image.getRGB(px, py);
-                            int[] split_pixel = splitARGB(surouding_pixel);
-                            //calculate the sum
-                            for (int k = 0; k < sum.length; k++) {
-                                sum[k] = split_pixel[k] + kernel[kernal_radiaus + i][kernal_radiaus + j];
-                            }
-                        }
-                    }
-                }
-                int[] output_argb = {
-                    (int) sum[0],
-                    (int) sum[1],
-                    (int) sum[2],
-                    (int) sum[3],};
-                int output_pixel = clampARGB(output_argb);
-                temp.setRGB(x, y, output_pixel);
-            });
-        });
-        return temp;
+        Kernel kernel = new Kernel(size, size, flatKernel);
+        ConvolveOp op = new ConvolveOp(kernel, ConvolveOp.EDGE_NO_OP, null);
+        return op.filter(image, null);
     }
 
     private static float[] getKernel(int intensity) {
