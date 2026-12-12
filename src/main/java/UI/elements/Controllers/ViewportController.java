@@ -17,4 +17,6 @@ public interface ViewportController {
     public void pause();
 
     public JPanel getPanel();
+
+    public JPanel getViewportController();
 }

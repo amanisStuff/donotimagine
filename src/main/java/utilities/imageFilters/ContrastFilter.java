@@ -12,8 +12,8 @@ import java.awt.image.BufferedImage;
  */
 public class ContrastFilter implements ImageFilter {
 
-    int min = -50;
-    int max = 50;
+    static final int min = -50;
+    static final int max = 50;
 
     @Override
 

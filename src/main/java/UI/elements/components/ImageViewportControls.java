@@ -4,19 +4,37 @@
  */
 package UI.elements.components;
 
+import java.util.ServiceLoader;
+import java.util.function.Consumer;
+import javax.swing.DefaultComboBoxModel;
+import utilities.imageFilters.BlurFilter;
+import utilities.imageFilters.ImageFilter;
+import utilities.imageFilters.SaturationFilter;
+
 /**
  *
  * @author Amani Kherraz
  */
-public class imageViewportControlls extends javax.swing.JPanel {
+public class ImageViewportControls extends javax.swing.JPanel {
 
     /**
      * Creates new form imageViewportControlls
      */
-    public imageViewportControlls() {
-        initComponents();
-    }
+    private String[] availableFilters = {
+        "saturation",
+        "brightness",
+        "contrast",
+        "edge detection",
+        "blur",};
 
+    public ImageViewportControls() {
+        initComponents();
+        filterList.setModel(new DefaultComboBoxModel<>(availableFilters));
+        System.out.print("lololol");
+    }
+    private Consumer<String> filterSelected = (image) -> {
+    };
+    private String[] availablefilters = {};
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -34,9 +52,9 @@ public class imageViewportControlls extends javax.swing.JPanel {
         imageCountTitle = new javax.swing.JLabel();
         imageCountValue = new javax.swing.JLabel();
         jSeparator1 = new javax.swing.JSeparator();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        filterList = new javax.swing.JComboBox<>();
         addFilterButton = new javax.swing.JButton();
-        jSlider1 = new javax.swing.JSlider();
+        filterIntecitySlider = new javax.swing.JSlider();
         jLabel2 = new javax.swing.JLabel();
 
         jLabel1.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
@@ -50,8 +68,8 @@ public class imageViewportControlls extends javax.swing.JPanel {
         imageCountValue.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
         imageCountValue.setText("CountValue");
 
-        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "blur", "saturation", "contrast ", "some other filter" }));
-        jComboBox1.addActionListener(this::jComboBox1ActionPerformed);
+        filterList.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "blur", "saturation", "contrast ", "some other filter" }));
+        filterList.addActionListener(this::filterListActionPerformed);
 
         addFilterButton.setText("add");
         addFilterButton.addActionListener(this::addFilterButtonActionPerformed);
@@ -72,7 +90,7 @@ public class imageViewportControlls extends javax.swing.JPanel {
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(filtersPanel)
-                            .addComponent(jComboBox1, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(filterList, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addContainerGap())
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -82,10 +100,10 @@ public class imageViewportControlls extends javax.swing.JPanel {
                                 .addComponent(imageCountValue, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addGroup(layout.createSequentialGroup()
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(jSlider1, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(filterIntecitySlider, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 27, javax.swing.GroupLayout.PREFERRED_SIZE))
                                 .addGap(0, 0, Short.MAX_VALUE)))
-                        .addGap(0, 1, Short.MAX_VALUE))))
+                        .addGap(0, 0, Short.MAX_VALUE))))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(addFilterButton)
@@ -105,9 +123,9 @@ public class imageViewportControlls extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(filterList, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jSlider1, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(filterIntecitySlider, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
@@ -116,9 +134,12 @@ public class imageViewportControlls extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jComboBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBox1ActionPerformed
+    private void filterListActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_filterListActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jComboBox1ActionPerformed
+        String selectedFilter = availableFilters[this.filterList.getSelectedIndex()];
+
+        this.filterSelected.accept(availableFilters[this.filterList.getSelectedIndex()]);
+    }//GEN-LAST:event_filterListActionPerformed
 
     private void addFilterButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addFilterButtonActionPerformed
         // TODO add your handling code here:
@@ -127,13 +148,13 @@ public class imageViewportControlls extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton addFilterButton;
+    private javax.swing.JSlider filterIntecitySlider;
+    private javax.swing.JComboBox<String> filterList;
     private javax.swing.JScrollPane filtersPanel;
     private javax.swing.JLabel imageCountTitle;
     private javax.swing.JLabel imageCountValue;
-    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JSeparator jSeparator1;
-    private javax.swing.JSlider jSlider1;
     // End of variables declaration//GEN-END:variables
 }

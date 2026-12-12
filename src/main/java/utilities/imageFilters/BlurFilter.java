@@ -12,8 +12,8 @@ import java.awt.image.BufferedImage;
  */
 public class BlurFilter implements ImageFilter {
 
-    private int min = 0;
-    private int max = 100;
+    static final int min = -50;
+    static final int max = 50;
 
     @Override
     public int getMax() {

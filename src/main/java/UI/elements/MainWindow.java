@@ -6,6 +6,7 @@ package UI.elements;
 
 import UI.elements.components.ControlPanel;
 import UI.elements.Controllers.ViewportController;
+import UI.elements.components.ImageViewportControls;
 import com.mycompany.donotimagine.ClassModeCounterDowner;
 import com.mycompany.donotimagine.ClassPeriod;
 import com.mycompany.donotimagine.CounterDowner;
@@ -24,7 +25,7 @@ public class MainWindow extends JFrame {
     private final ControlPanel cp = new ControlPanel(countDownMode);
     private CounterDowner counter;
     private int selectedDurationIndex = 0;
-    // Constant mode duration options
+// Constant mode duration options
     private final int[] constantDurationOptions = {10, 30, 60, 120, 300};
 
     // ClassPeriod preset datasets
@@ -78,6 +79,7 @@ public class MainWindow extends JFrame {
         this.add(cp, BorderLayout.EAST);
         this.add(viewportController.getPanel(), BorderLayout.CENTER);
         this.setMinimumSize(new Dimension(500, 500));
+        cp.setViewPortControlls(this.viewportController.getViewportController());
 
         // Push initial options to control panel based on starting mode
         updateControlPanelModeUI();

@@ -12,8 +12,8 @@ import java.awt.image.BufferedImage;
  */
 public class EdgeDetectionFilter implements ImageFilter {
 
-    int min = 1;
-    int max = 10;
+    static final int min = 1;
+    static final int max = 10;
 
     @Override
 

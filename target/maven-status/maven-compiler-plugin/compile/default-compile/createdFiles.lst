@@ -1,6 +1,5 @@
 utilities/imageFilters/BrightnessFilter.class
 UI/elements/ImageGallery$ImageWrapper.class
-UI/elements/components/imageViewportControlls.class
 UI/elements/ImageScreen.class
 utilities/imageFilters/BlurFilter.class
 utilities/imageFilters/SaturationFilter.class
@@ -18,6 +17,7 @@ utilities/imageFilters/EdgeDetectionFilter.class
 interfaces/IOHandeling$imageOptions.class
 utilities/imageFilters/ImageFilter.class
 UI/elements/MainWindow.class
+UI/elements/components/ImageViewportControls.class
 UI/elements/components/ControlPanel$1.class
 com/mycompany/donotimagine/CounterDowner.class
 UI/elements/Controllers/ViewportController.class

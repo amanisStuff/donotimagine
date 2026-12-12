@@ -6,6 +6,7 @@ package UI.elements;
 
 import UI.elements.Controllers.ViewportController;
 import UI.elements.ImageGallery;
+import UI.elements.components.ImageViewportControls;
 import interfaces.IOHandeling;
 import java.awt.BorderLayout;
 import java.awt.image.BufferedImage;
@@ -28,6 +29,7 @@ public class ImageViewportController implements ViewportController {
     private int currentImage = -1;
     private JPanel current_view;
     private Map<ImageFilter, Integer> activeFilters;
+    private JPanel vpControls = new ImageViewportControls();
 
     public ImageViewportController() {
 
@@ -37,7 +39,6 @@ public class ImageViewportController implements ViewportController {
         imageGallery.setClickRemoveAction((index) -> {
             removeImage(index);
         });
-
         imageGallery.setClickAddAction(() -> {
             JFileChooser fileChooser = new JFileChooser();
             fileChooser.resetChoosableFileFilters();
@@ -157,5 +158,10 @@ public class ImageViewportController implements ViewportController {
         } catch (AssertionError ex) {
             System.getLogger(ImageViewportController.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
         }
+    }
+
+    @Override
+    public JPanel getViewportController() {
+        return vpControls;
     }
 }

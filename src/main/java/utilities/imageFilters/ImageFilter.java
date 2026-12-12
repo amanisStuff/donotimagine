@@ -12,6 +12,14 @@ import java.awt.image.BufferedImage;
  */
 public interface ImageFilter {
 
+    static final int min = -50;
+    static final int max = 50;
+
+    public static int[] getbounds() {
+        int[] bounds = {min, max};
+        return bounds;
+    }
+
     public int getMax();
 
     public int getmin();

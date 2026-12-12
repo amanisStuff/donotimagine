@@ -28,11 +28,12 @@ public class ImageScreen extends JPanel {
 
     public ImageScreen() {
         super();
-        activeFilters = new HashMap<ImageFilter, Integer>();
     }
 
     public void setActiveFilters(Map<ImageFilter, Integer> activeFilters) {
         this.activeFilters = activeFilters;
+        applyFilters();
+        this.repaint();
     }
 
     public void setImage(BufferedImage image) {
@@ -43,6 +44,7 @@ public class ImageScreen extends JPanel {
     }
 
     public void toggleFilter(ImageFilter filter) {
+
         // toggle filter
         applyFilters();
         repaint();
@@ -51,6 +53,9 @@ public class ImageScreen extends JPanel {
 
     private void applyFilters() {
         filteredimage = image;
+        if (activeFilters == null || activeFilters.isEmpty()) {
+            return;
+        }
         for (Map.Entry<ImageFilter, Integer> entry : activeFilters.entrySet()) {
             ImageFilter key = entry.getKey();
             Integer value = entry.getValue();

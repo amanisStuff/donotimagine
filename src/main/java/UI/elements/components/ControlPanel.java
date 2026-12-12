@@ -10,6 +10,7 @@ import java.util.Arrays;
 import java.util.function.Consumer;
 import javax.swing.ComboBoxModel;
 import javax.swing.DefaultComboBoxModel;
+import javax.swing.JPanel;
 
 /**
  *
@@ -17,8 +18,11 @@ import javax.swing.DefaultComboBoxModel;
  */
 public class ControlPanel extends javax.swing.JPanel {
 
-    public void setViewPortControlls(Panel panel) {
-        this.ViewPortControlls.add(panel);
+    public void setViewPortControlls(JPanel panel) {
+        System.out.println("UI.elements.components.ControlPanel.setViewPortControlls()");
+        this.ViewPortControlls.setViewportView(panel);
+        this.revalidate();
+        this.repaint();
     }
 
     private Runnable playButtonAction = () -> {
