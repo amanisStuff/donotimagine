@@ -40,6 +40,7 @@ public class FilterPanel extends javax.swing.JPanel {
 
         filterLabel = new javax.swing.JLabel();
         deleteButton = new javax.swing.JButton();
+        valueLabel = new javax.swing.JLabel();
 
         setPreferredSize(new java.awt.Dimension(177, 24));
 
@@ -49,6 +50,11 @@ public class FilterPanel extends javax.swing.JPanel {
         deleteButton.setText("🞮");
         deleteButton.addActionListener(this::deleteButtonActionPerformed);
 
+        valueLabel.setBackground(java.awt.SystemColor.textText);
+        valueLabel.setFont(new java.awt.Font("Liberation Sans", 1, 13)); // NOI18N
+        valueLabel.setForeground(java.awt.SystemColor.windowBorder);
+        valueLabel.setText("99.99");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -56,7 +62,9 @@ public class FilterPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(filterLabel)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 74, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(valueLabel)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE)
                 .addComponent(deleteButton)
                 .addContainerGap())
         );
@@ -66,7 +74,8 @@ public class FilterPanel extends javax.swing.JPanel {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(filterLabel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(deleteButton)))
+                    .addComponent(deleteButton)
+                    .addComponent(valueLabel)))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -78,5 +87,6 @@ public class FilterPanel extends javax.swing.JPanel {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton deleteButton;
     private javax.swing.JLabel filterLabel;
+    private javax.swing.JLabel valueLabel;
     // End of variables declaration//GEN-END:variables
 }

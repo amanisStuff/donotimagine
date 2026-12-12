@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package UI.elements;
+package utilities.imageFilters;
 
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
@@ -17,7 +17,7 @@ import java.awt.image.Kernel;
  *
  * @author Amani Kherraz
  */
-public class ImageFilteringUtil {
+class ImageFilteringUtil {
 
     public static BufferedImage quickBlur(BufferedImage image, float proportion) {
         if (proportion > 1 || proportion < 0.001) {
@@ -28,15 +28,18 @@ public class ImageFilteringUtil {
     }
 
     public static BufferedImage contrast(BufferedImage image, int intensity) {
-
+        if (intensity > 100 || intensity < 0) {
+            throw new IllegalArgumentException("intensity out of range [0,100]");
+        }
+        int amount = intensity * 255 / 100;
         return applyColorFilter(image, (pixel) -> {
             int[] argb = splitARGB(pixel);
             for (int color_index = 1; color_index < argb.length; color_index++) {
                 if (argb[color_index] > 255 / 2) {
-                    argb[color_index] += intensity;
+                    argb[color_index] += amount;
                 }
                 if (argb[color_index] < 255 / 2) {
-                    argb[color_index] -= intensity;
+                    argb[color_index] -= amount;
                 }
             }
             int combined_rgba = clampARGB(argb);
@@ -45,6 +48,9 @@ public class ImageFilteringUtil {
     }
 
     public static BufferedImage edgeDetection(BufferedImage image, int depth) {
+        if (depth > 10) {
+            throw new IllegalArgumentException("kernal depth too large");
+        }
         float[][] kernel = createEdgeDetectionKernel(depth);
         BufferedImage edged = applyKernelFilter(image, kernel);
         return edged;
@@ -64,9 +70,6 @@ public class ImageFilteringUtil {
                 kernel[i][j] = (radius - distance) * x_sign * y_sign;
             }
         }
-        //notrmalize
-        float kernel_scaler = 1 / getKernelSum(kernel);
-        kernel = kernel = scaleKernal(kernel, kernel_scaler);
         for (int i = 0; i < width; i++) {
             System.out.print(i + ":     ");
             for (int j = 0; j < width; j++) {
@@ -82,14 +85,15 @@ public class ImageFilteringUtil {
         if (image == null) {
             throw new IllegalArgumentException("null image ");
         }
+
         int original_width = image.getWidth();
         int original_height = image.getHeight();
         int small_width = original_width - depth;
         int small_height = original_height - depth;
         if (small_height < 10 || small_width < 10) {
             // make small width 10 and the height proportunnate to it
-            small_width = 10;
-            small_height = (int) (small_width * original_height / original_width);
+            small_width = 10 + 9;
+            small_height = (int) ((small_width * original_height / original_width)) + 9;
         }
 
         BufferedImage small = new BufferedImage(small_width, small_height, BufferedImage.TYPE_INT_ARGB);
@@ -173,32 +177,16 @@ public class ImageFilteringUtil {
     public static BufferedImage brightness(BufferedImage image, int intensity) {
         // chech arguments
         if (intensity < -50 || intensity > 50) {
-            throw new IllegalArgumentException("Intensity must be between 0 and 100");
+            throw new IllegalArgumentException("Intensity must be between -50 and 50");
         }
-        // BufferedImage temp = image clone it
-        //int r = 0, g = 0, b = 0, rgb = 0, p = 0;
-        int amount = (int) (intensity * 255 / 100);
-        BufferedImage temp = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_ARGB);
-        IntStream.range(0, image.getWidth()).parallel().forEach((x) -> {
-            IntStream.range(0, image.getHeight()).parallel().forEach((y) -> {
-                int rgb = image.getRGB(x, y);
-                int r = ((rgb >> 16) & 0xff) + amount;
-                int g = ((rgb >> 8) & 0xff) + amount;
-                int b = (rgb & 0xff) + amount;
-                //clamp to to 255
-                // Clamp RGB values to 255
-                if (r > 255) {
-                    r = 255;
-                }
-                if (g > 255) {
-                    g = 255;
-                }
-                if (b > 255) {
-                    b = 255;
-                }
-                int p = (255 << 24) | (r << 16) | (g << 8) | b;
-                temp.setRGB(x, y, p);
-            });
+        BufferedImage temp = applyColorFilter(image, (pixel) -> {
+            int[] rgba = splitARGB(pixel);
+            int grey = (rgba[1] + rgba[2] + rgba[3]) / 3;
+            int diffrence = 255 - grey;
+            for (int i = 1; i < rgba.length; i++) {
+                rgba[i] += (diffrence * intensity / 100);
+            }
+            return clampARGB(rgba);
         });
         return temp;
     }

@@ -1,7 +1,5 @@
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/UI/elements/Controllers/ViewportController.java
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/UI/elements/CountDownMode.java
-/home/gool/NetBeansProjects/DoNotImagine/src/main/java/UI/elements/ImageFilteringUtil.java
-/home/gool/NetBeansProjects/DoNotImagine/src/main/java/UI/elements/ImageFilters.java
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/UI/elements/ImageGallery.java
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/UI/elements/ImageScreen.java
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/UI/elements/ImageViewportController.java
@@ -15,3 +13,10 @@
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/com/mycompany/donotimagine/DoNotImagine.java
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/interfaces/IOHandeling.java
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/shared/WrapLayout.java
+/home/gool/NetBeansProjects/DoNotImagine/src/main/java/utilities/imageFilters/BlurFilter.java
+/home/gool/NetBeansProjects/DoNotImagine/src/main/java/utilities/imageFilters/BrightnessFilter.java
+/home/gool/NetBeansProjects/DoNotImagine/src/main/java/utilities/imageFilters/ContrastFilter.java
+/home/gool/NetBeansProjects/DoNotImagine/src/main/java/utilities/imageFilters/EdgeDetectionFilter.java
+/home/gool/NetBeansProjects/DoNotImagine/src/main/java/utilities/imageFilters/ImageFilter.java
+/home/gool/NetBeansProjects/DoNotImagine/src/main/java/utilities/imageFilters/ImageFilteringUtil.java
+/home/gool/NetBeansProjects/DoNotImagine/src/main/java/utilities/imageFilters/SaturationFilter.java

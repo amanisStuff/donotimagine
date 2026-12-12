@@ -5,6 +5,7 @@
 package UI.elements.components;
 
 import UI.elements.CountDownMode;
+import java.awt.Panel;
 import java.util.Arrays;
 import java.util.function.Consumer;
 import javax.swing.ComboBoxModel;
@@ -15,6 +16,10 @@ import javax.swing.DefaultComboBoxModel;
  * @author amani
  */
 public class ControlPanel extends javax.swing.JPanel {
+
+    public void setViewPortControlls(Panel panel) {
+        this.ViewPortControlls.add(panel);
+    }
 
     private Runnable playButtonAction = () -> {
     };
@@ -127,7 +132,7 @@ public class ControlPanel extends javax.swing.JPanel {
         playButton = new javax.swing.JButton();
         nextButton = new javax.swing.JButton();
         prevButton = new javax.swing.JButton();
-        jScrollPane1 = new javax.swing.JScrollPane();
+        ViewPortControlls = new javax.swing.JScrollPane();
         timeLabel = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         saveButton = new javax.swing.JButton();
@@ -205,7 +210,7 @@ public class ControlPanel extends javax.swing.JPanel {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(progressBar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jScrollPane1)
+                    .addComponent(ViewPortControlls)
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jLabel2)
                         .addGap(0, 0, Short.MAX_VALUE))
@@ -247,7 +252,7 @@ public class ControlPanel extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 380, Short.MAX_VALUE)
+                .addComponent(ViewPortControlls, javax.swing.GroupLayout.DEFAULT_SIZE, 380, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(saveButton)
@@ -308,6 +313,7 @@ public class ControlPanel extends javax.swing.JPanel {
     }//GEN-LAST:event_switchModeButtonActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JScrollPane ViewPortControlls;
     private javax.swing.JToggleButton countdownMode;
     private javax.swing.JComboBox<String> durrationsDropDown;
     private javax.swing.JButton fullscreenButton;
@@ -319,7 +325,6 @@ public class ControlPanel extends javax.swing.JPanel {
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenuBar jMenuBar1;
-    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private java.awt.Label label1;
     private javax.swing.JButton loadButton;

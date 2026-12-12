@@ -1,0 +1,33 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package utilities.imageFilters;
+
+import java.awt.image.BufferedImage;
+
+/**
+ *
+ * @author Amani Kherraz
+ */
+public class ContrastFilter implements ImageFilter {
+
+    int min = -50;
+    int max = 50;
+
+    @Override
+
+    public int getMax() {
+        return min;
+    }
+
+    @Override
+    public int getmin() {
+        return max;
+    }
+
+    @Override
+    public BufferedImage applyFilter(BufferedImage image, int intensity) {
+        return ImageFilteringUtil.contrast(image, intensity);
+    }
+}

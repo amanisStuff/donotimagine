@@ -12,24 +12,27 @@ import java.awt.image.BufferedImage;
 import java.util.HashMap;
 import java.util.Map;
 import javax.swing.JPanel;
+import utilities.imageFilters.BlurFilter;
+import utilities.imageFilters.ContrastFilter;
+import utilities.imageFilters.ImageFilter;
+import utilities.imageFilters.SaturationFilter;
 
 /**
  * *****************************
  */
 public class ImageScreen extends JPanel {
 
-    Map<ImageFilters, Boolean> activeFilters;
     private BufferedImage image;
     private BufferedImage filteredimage;
+    private Map<ImageFilter, Integer> activeFilters;
 
     public ImageScreen() {
         super();
-        activeFilters = new HashMap<ImageFilters, Boolean>();
-        activeFilters.put(ImageFilters.BLUR, Boolean.FALSE);
-        activeFilters.put(ImageFilters.CONTRAST, Boolean.FALSE);
-        activeFilters.put(ImageFilters.EDGE_DETECTION, Boolean.FALSE);
-        activeFilters.put(ImageFilters.SATURATION, Boolean.FALSE);
+        activeFilters = new HashMap<ImageFilter, Integer>();
+    }
 
+    public void setActiveFilters(Map<ImageFilter, Integer> activeFilters) {
+        this.activeFilters = activeFilters;
     }
 
     public void setImage(BufferedImage image) {
@@ -39,18 +42,21 @@ public class ImageScreen extends JPanel {
 
     }
 
-    public void toggleFilter(ImageFilters filter) {
+    public void toggleFilter(ImageFilter filter) {
         // toggle filter
-        final Boolean OLDVALUE = activeFilters.get(filter);
-        activeFilters.replace(filter, !OLDVALUE);
         applyFilters();
         repaint();
 
     }
 
     private void applyFilters() {
-        //filteredimage = image;
-        filteredimage = ImageFilteringUtil.contrast(image, 15);
+        filteredimage = image;
+        for (Map.Entry<ImageFilter, Integer> entry : activeFilters.entrySet()) {
+            ImageFilter key = entry.getKey();
+            Integer value = entry.getValue();
+            filteredimage = key.applyFilter(filteredimage, value);
+        }
+        //filteredimage = ImageFilteringUtil.brightness(image, 50);
     }
 
     private void drawStringAtCenter(Graphics2D g2d, String string) {
@@ -106,7 +112,7 @@ public class ImageScreen extends JPanel {
     public void paint(Graphics g) {
         Graphics2D g2d = (Graphics2D) g;
         if (image == null) {
-            drawStringAtCenter(g2d, "you shouldnt be seeing this...");
+            drawStringAtCenter(g2d, "you shouldnt be seeing this... :(");
         } else {
             drawImage(g2d);
         }

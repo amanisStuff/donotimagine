@@ -6,17 +6,19 @@ package UI.elements;
 
 import UI.elements.Controllers.ViewportController;
 import UI.elements.ImageGallery;
-import UI.elements.ImageScreen;
 import interfaces.IOHandeling;
 import java.awt.BorderLayout;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import javax.swing.JFileChooser;
 import javax.swing.JPanel;
 import javax.swing.filechooser.FileNameExtensionFilter;
+import utilities.imageFilters.ImageFilter;
 
 public class ImageViewportController implements ViewportController {
 
@@ -25,6 +27,7 @@ public class ImageViewportController implements ViewportController {
     private ImageGallery imageGallery;
     private int currentImage = -1;
     private JPanel current_view;
+    private Map<ImageFilter, Integer> activeFilters;
 
     public ImageViewportController() {
 
@@ -67,6 +70,7 @@ public class ImageViewportController implements ViewportController {
         } else {
             currentImage = -1;
         }
+        activeFilters = new HashMap<ImageFilter, Integer>();
 
     }
 
