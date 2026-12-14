@@ -9,13 +9,9 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
-import java.util.HashMap;
 import java.util.Map;
 import javax.swing.JPanel;
-import utilities.imageFilters.BlurFilter;
-import utilities.imageFilters.ContrastFilter;
 import utilities.imageFilters.ImageFilter;
-import utilities.imageFilters.SaturationFilter;
 
 /**
  * *****************************
@@ -53,7 +49,7 @@ public class ImageScreen extends JPanel {
 
     private void applyFilters() {
         filteredimage = image;
-        if (activeFilters == null || activeFilters.isEmpty()) {
+        if (activeFilters == null || activeFilters.isEmpty() || image == null) {
             return;
         }
         for (Map.Entry<ImageFilter, Integer> entry : activeFilters.entrySet()) {

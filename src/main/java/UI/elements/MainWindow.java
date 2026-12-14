@@ -4,9 +4,9 @@
  */
 package UI.elements;
 
+import UI.elements.Controllers.ImageViewportController;
 import UI.elements.components.ControlPanel;
 import UI.elements.Controllers.ViewportController;
-import UI.elements.components.ImageViewportControls;
 import com.mycompany.donotimagine.ClassModeCounterDowner;
 import com.mycompany.donotimagine.ClassPeriod;
 import com.mycompany.donotimagine.CounterDowner;
@@ -73,14 +73,12 @@ public class MainWindow extends JFrame {
 
         setupControllerLogic();
         setupControlPanelActions();
-
         this.setLayout(new BorderLayout());
         this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         this.add(cp, BorderLayout.EAST);
         this.add(viewportController.getPanel(), BorderLayout.CENTER);
         this.setMinimumSize(new Dimension(500, 500));
         cp.setViewPortControlls(this.viewportController.getViewportController());
-
         // Push initial options to control panel based on starting mode
         updateControlPanelModeUI();
     }

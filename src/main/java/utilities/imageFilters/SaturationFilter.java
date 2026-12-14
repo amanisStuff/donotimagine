@@ -5,24 +5,25 @@
 package utilities.imageFilters;
 
 import java.awt.image.BufferedImage;
+import static utilities.imageFilters.EdgeDetectionFilter.max;
+import static utilities.imageFilters.EdgeDetectionFilter.min;
 
 /**
  *
  * @author Amani Kherraz
  */
-public class SaturationFilter implements ImageFilter {
+class SaturationFilter implements ImageFilter {
 
     static final int min = -50;
     static final int max = 50;
 
-    @Override
     public int getMax() {
-        return min;
+        return max;
     }
 
     @Override
     public int getmin() {
-        return max;
+        return min;
     }
 
     @Override

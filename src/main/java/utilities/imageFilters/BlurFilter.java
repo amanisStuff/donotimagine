@@ -5,17 +5,18 @@
 package utilities.imageFilters;
 
 import java.awt.image.BufferedImage;
+import static utilities.imageFilters.EdgeDetectionFilter.max;
+import static utilities.imageFilters.EdgeDetectionFilter.min;
 
 /**
  *
  * @author Amani Kherraz
  */
-public class BlurFilter implements ImageFilter {
+class BlurFilter implements ImageFilter {
 
-    static final int min = -50;
-    static final int max = 50;
+    static final int min = 0;
+    static final int max = 100;
 
-    @Override
     public int getMax() {
         return max;
     }

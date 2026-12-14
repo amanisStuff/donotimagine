@@ -1,12 +1,14 @@
 utilities/imageFilters/BrightnessFilter.class
 UI/elements/ImageGallery$ImageWrapper.class
+UI/elements/Controllers/ImageViewportController.class
 UI/elements/ImageScreen.class
+utilities/imageFilters/ImageFilterTypes.class
 utilities/imageFilters/BlurFilter.class
 utilities/imageFilters/SaturationFilter.class
 com/mycompany/donotimagine/ClassPeriod.class
 UI/elements/components/ControlPanel.class
+utilities/imageFilters/FilterFactory$1.class
 interfaces/IOHandeling.class
-UI/elements/ImageViewportController.class
 com/mycompany/donotimagine/DoNotImagine.class
 com/mycompany/donotimagine/ClassModeCounterDowner.class
 utilities/imageFilters/ContrastFilter.class
@@ -26,3 +28,4 @@ UI/elements/ImageGallery$AddImageBox$1.class
 UI/elements/ImageGallery.class
 UI/elements/ImageGallery$AddImageBox.class
 shared/WrapLayout.class
+utilities/imageFilters/FilterFactory.class

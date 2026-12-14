@@ -2,10 +2,10 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package UI.elements;
+package UI.elements.Controllers;
 
-import UI.elements.Controllers.ViewportController;
 import UI.elements.ImageGallery;
+import UI.elements.ImageScreen;
 import UI.elements.components.ImageViewportControls;
 import interfaces.IOHandeling;
 import java.awt.BorderLayout;
@@ -20,6 +20,8 @@ import javax.swing.JFileChooser;
 import javax.swing.JPanel;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import utilities.imageFilters.ImageFilter;
+import utilities.imageFilters.FilterFactory;
+import utilities.imageFilters.ImageFilterTypes;
 
 public class ImageViewportController implements ViewportController {
 
@@ -31,8 +33,20 @@ public class ImageViewportController implements ViewportController {
     private Map<ImageFilter, Integer> activeFilters;
     private JPanel vpControls = new ImageViewportControls();
 
-    public ImageViewportController() {
+    private void addFilter(ImageFilterTypes filtername, int intensity) {
+        ImageFilter filter = FilterFactory.createfilter(filtername);
+        int percentageToValue = filter.getmin() + (int) (filter.getMax() - filter.getmin()) * intensity / 100;
+        System.err.println(percentageToValue);
+        activeFilters.put(filter, percentageToValue);
+        this.imageScreen.setActiveFilters(activeFilters);
+    }
 
+    private void removeFilter(ImageFilter filter) {
+        activeFilters.remove(filter);
+        this.imageScreen.setActiveFilters(activeFilters);
+    }
+
+    public ImageViewportController() {
         current_view = new JPanel(new BorderLayout());
         imageGallery = new ImageGallery(images);
         current_view.add(imageGallery);
@@ -56,7 +70,6 @@ public class ImageViewportController implements ViewportController {
             } else {
                 System.out.println("File selection was cancelled.");
             }
-
         });
         imageGallery.setWebLinkDropped((url) -> {
             addImageFromWebLink(url);
@@ -72,7 +85,7 @@ public class ImageViewportController implements ViewportController {
             currentImage = -1;
         }
         activeFilters = new HashMap<ImageFilter, Integer>();
-
+        addFilter(ImageFilterTypes.EDGEDETECTION, 20);
     }
 
     @Override

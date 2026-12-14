@@ -70,6 +70,8 @@ class ImageFilteringUtil {
                 kernel[i][j] = (radius - distance) * x_sign * y_sign;
             }
         }
+
+        kernel[center][center] = 0;
         for (int i = 0; i < width; i++) {
             System.out.print(i + ":     ");
             for (int j = 0; j < width; j++) {
@@ -258,7 +260,12 @@ class ImageFilteringUtil {
         }
         Kernel kernel = new Kernel(size, size, flatKernel);
         ConvolveOp op = new ConvolveOp(kernel, ConvolveOp.EDGE_ZERO_FILL, null);
-        return op.filter(image, null);
+        BufferedImage temp = op.filter(image, null);
+        return applyColorFilter(temp, (pixel) -> {
+            int[] argb = splitARGB(pixel);
+            argb[0] = 255;
+            return clampARGB(argb);
+        });
     }
 
     private static float[] getKernel(int intensity) {

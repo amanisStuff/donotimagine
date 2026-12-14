@@ -1,8 +1,8 @@
+/home/gool/NetBeansProjects/DoNotImagine/src/main/java/UI/elements/Controllers/ImageViewportController.java
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/UI/elements/Controllers/ViewportController.java
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/UI/elements/CountDownMode.java
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/UI/elements/ImageGallery.java
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/UI/elements/ImageScreen.java
-/home/gool/NetBeansProjects/DoNotImagine/src/main/java/UI/elements/ImageViewportController.java
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/UI/elements/MainWindow.java
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/UI/elements/components/ControlPanel.java
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/UI/elements/components/FilterPanel.java
@@ -17,6 +17,8 @@
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/utilities/imageFilters/BrightnessFilter.java
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/utilities/imageFilters/ContrastFilter.java
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/utilities/imageFilters/EdgeDetectionFilter.java
+/home/gool/NetBeansProjects/DoNotImagine/src/main/java/utilities/imageFilters/FilterFactory.java
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/utilities/imageFilters/ImageFilter.java
+/home/gool/NetBeansProjects/DoNotImagine/src/main/java/utilities/imageFilters/ImageFilterTypes.java
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/utilities/imageFilters/ImageFilteringUtil.java
 /home/gool/NetBeansProjects/DoNotImagine/src/main/java/utilities/imageFilters/SaturationFilter.java
