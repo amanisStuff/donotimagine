@@ -179,7 +179,7 @@ class ImageFilteringUtil {
     public static BufferedImage brightness(BufferedImage image, int intensity) {
         // chech arguments
         if (intensity < -50 || intensity > 50) {
-            throw new IllegalArgumentException("Intensity must be between -50 and 50");
+            throw new IllegalArgumentException("Intensity must be between -50 and 50 got " + intensity);
         }
         BufferedImage temp = applyColorFilter(image, (pixel) -> {
             int[] rgba = splitARGB(pixel);

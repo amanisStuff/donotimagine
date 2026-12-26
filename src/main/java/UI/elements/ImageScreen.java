@@ -9,7 +9,8 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.Map.Entry;
 import javax.swing.JPanel;
 import utilities.imageFilters.ImageFilter;
 
@@ -20,13 +21,13 @@ public class ImageScreen extends JPanel {
 
     private BufferedImage image;
     private BufferedImage filteredimage;
-    private Map<ImageFilter, Integer> activeFilters;
+    private ArrayList<Entry<ImageFilter, Integer>> activeFilters;
 
     public ImageScreen() {
         super();
     }
 
-    public void setActiveFilters(Map<ImageFilter, Integer> activeFilters) {
+    public void setActiveFilters(ArrayList<Entry<ImageFilter, Integer>> activeFilters) {
         this.activeFilters = activeFilters;
         applyFilters();
         this.repaint();
@@ -52,7 +53,7 @@ public class ImageScreen extends JPanel {
         if (activeFilters == null || activeFilters.isEmpty() || image == null) {
             return;
         }
-        for (Map.Entry<ImageFilter, Integer> entry : activeFilters.entrySet()) {
+        for (Entry<ImageFilter, Integer> entry : activeFilters) {
             ImageFilter key = entry.getKey();
             Integer value = entry.getValue();
             filteredimage = key.applyFilter(filteredimage, value);

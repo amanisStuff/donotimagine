@@ -14,8 +14,8 @@ import static utilities.imageFilters.EdgeDetectionFilter.min;
  */
 class SaturationFilter implements ImageFilter {
 
-    static final int min = -50;
-    static final int max = 50;
+    static final int min = -100;
+    static final int max = 100;
 
     public int getMax() {
         return max;

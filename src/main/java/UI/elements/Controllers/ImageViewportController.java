@@ -12,10 +12,10 @@ import java.awt.BorderLayout;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.util.AbstractMap.SimpleImmutableEntry;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
+import java.util.Map.Entry;
 import javax.swing.JFileChooser;
 import javax.swing.JPanel;
 import javax.swing.filechooser.FileNameExtensionFilter;
@@ -30,19 +30,21 @@ public class ImageViewportController implements ViewportController {
     private ImageGallery imageGallery;
     private int currentImage = -1;
     private JPanel current_view;
-    private Map<ImageFilter, Integer> activeFilters;
-    private JPanel vpControls = new ImageViewportControls();
+    private ArrayList<Entry<ImageFilter, Integer>> activeFilters;
+    private ImageViewportControls vpControls = new ImageViewportControls();
 
     private void addFilter(ImageFilterTypes filtername, int intensity) {
         ImageFilter filter = FilterFactory.createfilter(filtername);
         int percentageToValue = filter.getmin() + (int) (filter.getMax() - filter.getmin()) * intensity / 100;
-        System.err.println(percentageToValue);
-        activeFilters.put(filter, percentageToValue);
+        System.err.println("intensity:  " + intensity + "       |        percentageToValue:  " + percentageToValue
+        );
+        activeFilters.add(new SimpleImmutableEntry<>(filter, percentageToValue));
         this.imageScreen.setActiveFilters(activeFilters);
+
     }
 
-    private void removeFilter(ImageFilter filter) {
-        activeFilters.remove(filter);
+    private void removeFilter(int filterIndex) {
+        activeFilters.remove(filterIndex);
         this.imageScreen.setActiveFilters(activeFilters);
     }
 
@@ -71,6 +73,15 @@ public class ImageViewportController implements ViewportController {
                 System.out.println("File selection was cancelled.");
             }
         });
+        this.vpControls.setAddFilterAction(() -> {
+            String selectedFilterName = vpControls.getSelectedFilter();
+            int intencity = vpControls.getFilterIntencity();
+            addFilter(ImageFilterTypes.valueOf(selectedFilterName), intencity);
+            vpControls.addFilter(selectedFilterName, intencity);
+        });
+        vpControls.setRemoveFilterButtonClicked((index) -> {
+            removeFilter(index);
+        });
         imageGallery.setWebLinkDropped((url) -> {
             addImageFromWebLink(url);
         });
@@ -84,8 +95,7 @@ public class ImageViewportController implements ViewportController {
         } else {
             currentImage = -1;
         }
-        activeFilters = new HashMap<ImageFilter, Integer>();
-        addFilter(ImageFilterTypes.EDGEDETECTION, 20);
+        activeFilters = new ArrayList<Entry<ImageFilter, Integer>>();
     }
 
     @Override

@@ -128,7 +128,7 @@
     </Component>
     <Container class="javax.swing.JScrollPane" name="filtersPanel">
       <Properties>
-        <Property name="verticalScrollBarPolicy" type="int" value="21"/>
+        <Property name="toolTipText" type="java.lang.String" value=""/>
       </Properties>
 
       <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
